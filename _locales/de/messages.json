@@ -1,0 +1,276 @@
+{
+  "extensionName": {
+    "message": "start",
+    "description": "Name der Extension in der Browserliste"
+  },
+  "extensionDescription": {
+    "message": "Überträgt Browser-Lesezeichen direkt an deine selbst gehostete start Instanz.",
+    "description": "Beschreibung der Extension in der Browserliste"
+  },
+  "actionTitle": {
+    "message": "start",
+    "description": "Tooltip des Toolbar-Buttons"
+  },
+  "popupTitle": {
+    "message": "start"
+  },
+  "statusConnected": {
+    "message": "Verbunden"
+  },
+  "statusNotConfigured": {
+    "message": "Nicht eingerichtet"
+  },
+  "statusUnavailable": {
+    "message": "Nicht erreichbar"
+  },
+  "statusUnauthorized": {
+    "message": "Nicht autorisiert"
+  },
+  "statusChecking": {
+    "message": "Verbindung wird geprüft"
+  },
+  "statusSyncing": {
+    "message": "Synchronisation läuft"
+  },
+  "statusUnknown": {
+    "message": "Nicht geprüft"
+  },
+  "statusDisconnected": {
+    "message": "Nicht erreichbar"
+  },
+  "statusAriaLabel": {
+    "message": "Verbindungsstatus: $STATUS$",
+    "placeholders": {
+      "status": { "content": "$1", "example": "Verbunden" }
+    }
+  },
+  "deleteDelayLabel": {
+    "message": "Verzögerung vor dem Löschen"
+  },
+  "deleteDelayHint": {
+    "message": "Das Browser Lesezeichen wird erst nach dieser Zeit gelöscht, nachdem start den Import bestätigt hat."
+  },
+  "deleteDelayInvalid": {
+    "message": "Gib eine ganze Zahl zwischen 0 und 30 Sekunden ein."
+  },
+  "setupTitle": {
+    "message": "Noch nicht eingerichtet"
+  },
+  "setupText": {
+    "message": "Verbinde die Extension mit deiner start Instanz."
+  },
+  "openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "offlineText": {
+    "message": "start ist aktuell nicht erreichbar."
+  },
+  "retryConnection": {
+    "message": "Erneut versuchen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "automaticSync": {
+    "message": "Automatische Synchronisation"
+  },
+  "on": {
+    "message": "An"
+  },
+  "off": {
+    "message": "Aus"
+  },
+  "addCurrentPage": {
+    "message": "Aktuelle Seite hinzufügen"
+  },
+  "syncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "syncing": {
+    "message": "Synchronisiere …"
+  },
+  "addingPage": {
+    "message": "Wird hinzugefügt …"
+  },
+  "checkingConnection": {
+    "message": "Verbindung wird geprüft …"
+  },
+  "pageAdded": {
+    "message": "Zu start hinzugefügt"
+  },
+  "pageAlreadyExists": {
+    "message": "Bereits in start vorhanden"
+  },
+  "lastSyncTitle": {
+    "message": "Letzte Synchronisation"
+  },
+  "statScanned": {
+    "message": "$COUNT$ geprüft",
+    "placeholders": {
+      "count": { "content": "$1", "example": "142" }
+    }
+  },
+  "statAlreadyImported": {
+    "message": "$COUNT$ bereits vorhanden",
+    "placeholders": {
+      "count": { "content": "$1", "example": "138" }
+    }
+  },
+  "statImported": {
+    "message": "$COUNT$ importiert",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "statFailed": {
+    "message": "$COUNT$ Fehler",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" }
+    }
+  },
+  "todayAt": {
+    "message": "Heute, $TIME$",
+    "placeholders": {
+      "time": { "content": "$1", "example": "13:42" }
+    }
+  },
+  "dateAt": {
+    "message": "$DATE$, $TIME$",
+    "placeholders": {
+      "date": { "content": "$1", "example": "4. Sep. 2026" },
+      "time": { "content": "$2", "example": "13:42" }
+    }
+  },
+  "syncDone": {
+    "message": "Synchronisation abgeschlossen"
+  },
+  "syncScanned": {
+    "message": "$COUNT$ Lesezeichen geprüft",
+    "placeholders": {
+      "count": { "content": "$1", "example": "142" }
+    }
+  },
+  "syncAlready": {
+    "message": "$COUNT$ bereits in start vorhanden",
+    "placeholders": {
+      "count": { "content": "$1", "example": "138" }
+    }
+  },
+  "syncAlreadyAll": {
+    "message": "$COUNT$ bereits in start vorhanden",
+    "placeholders": {
+      "count": { "content": "$1", "example": "142" }
+    }
+  },
+  "syncImported": {
+    "message": "$COUNT$ neu importiert",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "syncFailed": {
+    "message": "$COUNT$ Fehler",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" }
+    }
+  },
+  "syncNoNew": {
+    "message": "Keine neuen Lesezeichen"
+  },
+  "durationSeconds": {
+    "message": "Dauer: $SECONDS$ Sekunden",
+    "placeholders": {
+      "seconds": { "content": "$1", "example": "0,4" }
+    }
+  },
+  "optionsTitle": {
+    "message": "start Einstellungen"
+  },
+  "optionsSubtitle": {
+    "message": "Verbinde diesen Browser mit deiner start Instanz."
+  },
+  "connectionSection": {
+    "message": "Verbindung"
+  },
+  "syncSection": {
+    "message": "Synchronisation"
+  },
+  "startUrlLabel": {
+    "message": "start Server URL"
+  },
+  "startUrlPlaceholder": {
+    "message": "https://start.example.com"
+  },
+  "apiTokenLabel": {
+    "message": "API Token"
+  },
+  "showToken": {
+    "message": "Anzeigen"
+  },
+  "hideToken": {
+    "message": "Ausblenden"
+  },
+  "testConnection": {
+    "message": "Verbindung testen"
+  },
+  "connected": {
+    "message": "Verbunden"
+  },
+  "connectionFailed": {
+    "message": "Verbindung fehlgeschlagen"
+  },
+  "automaticSyncLabel": {
+    "message": "Neue Browser Lesezeichen automatisch übertragen"
+  },
+  "deleteBehaviorLabel": {
+    "message": "Verhalten nach erfolgreichem Import"
+  },
+  "keepBookmarks": {
+    "message": "Browser Lesezeichen behalten"
+  },
+  "deleteBookmarks": {
+    "message": "Browser Lesezeichen löschen"
+  },
+  "deleteHint": {
+    "message": "Ein Lesezeichen wird ausschließlich nach bestätigtem erfolgreichem Import aus dem Browser gelöscht."
+  },
+  "saveSettings": {
+    "message": "Speichern"
+  },
+  "settingsSaved": {
+    "message": "Einstellungen gespeichert"
+  },
+  "hostPermissionDenied": {
+    "message": "Host-Berechtigung für den start Server wurde nicht erteilt."
+  },
+  "installationIdLabel": {
+    "message": "Installation ID: $ID$",
+    "placeholders": {
+      "id": { "content": "$1", "example": "68e216b0-c31a-47dd-9211-a148ba58e892" }
+    }
+  },
+  "errorNotConfigured": {
+    "message": "Die Extension ist noch nicht eingerichtet."
+  },
+  "errorUnreachable": {
+    "message": "start ist nicht erreichbar."
+  },
+  "errorAuthFailed": {
+    "message": "API Token ist ungültig."
+  },
+  "errorInvalidResponse": {
+    "message": "Die Server Antwort konnte nicht verarbeitet werden."
+  },
+  "errorNetwork": {
+    "message": "Netzwerkfehler."
+  },
+  "errorTimeout": {
+    "message": "Zeitüberschreitung bei der Anfrage."
+  },
+  "errorUnsupportedUrl": {
+    "message": "Diese Seite kann nicht an start übertragen werden."
+  },
+  "errorUnknown": {
+    "message": "Etwas ist schiefgelaufen."
+  }
+}

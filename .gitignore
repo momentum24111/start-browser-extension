@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-tsc/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.crx
+*.xpi
+.vscode/
+.idea/
+coverage/

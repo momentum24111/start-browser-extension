@@ -1,0 +1,276 @@
+{
+  "extensionName": {
+    "message": "start",
+    "description": "Extension name shown in the browser"
+  },
+  "extensionDescription": {
+    "message": "Sends browser bookmarks directly to your self-hosted start instance.",
+    "description": "Extension description shown in the browser"
+  },
+  "actionTitle": {
+    "message": "start",
+    "description": "Toolbar button tooltip"
+  },
+  "popupTitle": {
+    "message": "start"
+  },
+  "statusConnected": {
+    "message": "Connected"
+  },
+  "statusNotConfigured": {
+    "message": "Not configured"
+  },
+  "statusUnavailable": {
+    "message": "Unavailable"
+  },
+  "statusUnauthorized": {
+    "message": "Unauthorized"
+  },
+  "statusChecking": {
+    "message": "Checking connection"
+  },
+  "statusSyncing": {
+    "message": "Syncing"
+  },
+  "statusUnknown": {
+    "message": "Not checked"
+  },
+  "statusDisconnected": {
+    "message": "Unavailable"
+  },
+  "statusAriaLabel": {
+    "message": "Connection status: $STATUS$",
+    "placeholders": {
+      "status": { "content": "$1", "example": "Connected" }
+    }
+  },
+  "deleteDelayLabel": {
+    "message": "Delay before deletion"
+  },
+  "deleteDelayHint": {
+    "message": "The browser bookmark is deleted only after this delay, once start has confirmed the import."
+  },
+  "deleteDelayInvalid": {
+    "message": "Enter a whole number between 0 and 30 seconds."
+  },
+  "setupTitle": {
+    "message": "Not set up yet"
+  },
+  "setupText": {
+    "message": "Connect the extension to your start instance."
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "offlineText": {
+    "message": "start is currently unreachable."
+  },
+  "retryConnection": {
+    "message": "Try again"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "automaticSync": {
+    "message": "Automatic sync"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "addCurrentPage": {
+    "message": "Add current page"
+  },
+  "syncNow": {
+    "message": "Sync now"
+  },
+  "syncing": {
+    "message": "Syncing…"
+  },
+  "addingPage": {
+    "message": "Adding…"
+  },
+  "checkingConnection": {
+    "message": "Checking connection…"
+  },
+  "pageAdded": {
+    "message": "Added to start"
+  },
+  "pageAlreadyExists": {
+    "message": "Already in start"
+  },
+  "lastSyncTitle": {
+    "message": "Last sync"
+  },
+  "statScanned": {
+    "message": "$COUNT$ checked",
+    "placeholders": {
+      "count": { "content": "$1", "example": "142" }
+    }
+  },
+  "statAlreadyImported": {
+    "message": "$COUNT$ already present",
+    "placeholders": {
+      "count": { "content": "$1", "example": "138" }
+    }
+  },
+  "statImported": {
+    "message": "$COUNT$ imported",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "statFailed": {
+    "message": "$COUNT$ failed",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" }
+    }
+  },
+  "todayAt": {
+    "message": "Today, $TIME$",
+    "placeholders": {
+      "time": { "content": "$1", "example": "13:42" }
+    }
+  },
+  "dateAt": {
+    "message": "$DATE$, $TIME$",
+    "placeholders": {
+      "date": { "content": "$1", "example": "Sep 4, 2026" },
+      "time": { "content": "$2", "example": "13:42" }
+    }
+  },
+  "syncDone": {
+    "message": "Sync completed"
+  },
+  "syncScanned": {
+    "message": "$COUNT$ bookmarks checked",
+    "placeholders": {
+      "count": { "content": "$1", "example": "142" }
+    }
+  },
+  "syncAlready": {
+    "message": "$COUNT$ already in start",
+    "placeholders": {
+      "count": { "content": "$1", "example": "138" }
+    }
+  },
+  "syncAlreadyAll": {
+    "message": "$COUNT$ already in start",
+    "placeholders": {
+      "count": { "content": "$1", "example": "142" }
+    }
+  },
+  "syncImported": {
+    "message": "$COUNT$ newly imported",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "syncFailed": {
+    "message": "$COUNT$ failed",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" }
+    }
+  },
+  "syncNoNew": {
+    "message": "No new bookmarks"
+  },
+  "durationSeconds": {
+    "message": "Duration: $SECONDS$ seconds",
+    "placeholders": {
+      "seconds": { "content": "$1", "example": "0.4" }
+    }
+  },
+  "optionsTitle": {
+    "message": "start settings"
+  },
+  "optionsSubtitle": {
+    "message": "Connect this browser to your start instance."
+  },
+  "connectionSection": {
+    "message": "Connection"
+  },
+  "syncSection": {
+    "message": "Synchronization"
+  },
+  "startUrlLabel": {
+    "message": "start server URL"
+  },
+  "startUrlPlaceholder": {
+    "message": "https://start.example.com"
+  },
+  "apiTokenLabel": {
+    "message": "API token"
+  },
+  "showToken": {
+    "message": "Show"
+  },
+  "hideToken": {
+    "message": "Hide"
+  },
+  "testConnection": {
+    "message": "Test connection"
+  },
+  "connected": {
+    "message": "Connected"
+  },
+  "connectionFailed": {
+    "message": "Connection failed"
+  },
+  "automaticSyncLabel": {
+    "message": "Automatically transfer new browser bookmarks"
+  },
+  "deleteBehaviorLabel": {
+    "message": "After successful import"
+  },
+  "keepBookmarks": {
+    "message": "Keep browser bookmarks"
+  },
+  "deleteBookmarks": {
+    "message": "Delete browser bookmarks"
+  },
+  "deleteHint": {
+    "message": "A bookmark is deleted from the browser only after a confirmed successful import."
+  },
+  "saveSettings": {
+    "message": "Save"
+  },
+  "settingsSaved": {
+    "message": "Settings saved"
+  },
+  "hostPermissionDenied": {
+    "message": "Host permission for the start server was not granted."
+  },
+  "installationIdLabel": {
+    "message": "Installation ID: $ID$",
+    "placeholders": {
+      "id": { "content": "$1", "example": "68e216b0-c31a-47dd-9211-a148ba58e892" }
+    }
+  },
+  "errorNotConfigured": {
+    "message": "Extension is not configured yet."
+  },
+  "errorUnreachable": {
+    "message": "start is unreachable."
+  },
+  "errorAuthFailed": {
+    "message": "API token is invalid."
+  },
+  "errorInvalidResponse": {
+    "message": "The server response could not be processed."
+  },
+  "errorNetwork": {
+    "message": "Network error."
+  },
+  "errorTimeout": {
+    "message": "Request timed out."
+  },
+  "errorUnsupportedUrl": {
+    "message": "This page cannot be sent to start."
+  },
+  "errorUnknown": {
+    "message": "Something went wrong."
+  }
+}
