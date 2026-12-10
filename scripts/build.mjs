@@ -31,7 +31,10 @@ function copyStatic(outDir) {
   cpSync(join(root, "src/popup/popup.css"), join(outDir, "popup/popup.css"));
   cpSync(join(root, "src/options/index.html"), join(outDir, "options/index.html"));
   cpSync(join(root, "src/options/options.css"), join(outDir, "options/options.css"));
-  cpSync(join(root, "assets/icons"), join(outDir, "assets/icons"), { recursive: true });
+  cpSync(join(root, "assets/icons"), join(outDir, "assets/icons"), {
+    recursive: true,
+    filter: (src) => !/(^|[\\/])(Thumbs\.db|\.DS_Store|desktop\.ini)$/i.test(src),
+  });
   cpSync(join(root, "_locales"), join(outDir, "_locales"), { recursive: true });
 }
 

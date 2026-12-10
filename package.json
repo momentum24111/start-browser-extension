@@ -9,6 +9,7 @@
     "build:chrome": "node scripts/build.mjs chrome",
     "build:edge": "node scripts/build.mjs edge",
     "build:firefox": "node scripts/build.mjs firefox",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "dev": "node scripts/build.mjs --watch",
     "typecheck": "tsc --noEmit",

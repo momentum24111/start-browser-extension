@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Datenschutzerklärung – start Browser Extension</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f5f2;
+        --surface: #ffffff;
+        --text: #1a1a1a;
+        --muted: #5f5f5f;
+        --border: #e4e2dc;
+        --accent: #1f6f5b;
+        --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans",
+          sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141414;
+          --surface: #1c1c1c;
+          --text: #f2f2f2;
+          --muted: #a0a0a0;
+          --border: #2c2c2c;
+          --accent: #3cb89a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.6;
+        font-size: 16px;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 40px 20px 72px;
+      }
+      header.masthead {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      header.masthead svg { width: 28px; height: 28px; flex: 0 0 28px; }
+      header.masthead strong { font-size: 18px; letter-spacing: -0.01em; }
+      h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
+      .stand { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+      h2 {
+        font-size: 17px;
+        margin: 34px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      p, li { color: var(--text); }
+      ul { padding-left: 20px; }
+      li { margin: 4px 0; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin: 18px 0;
+      }
+      .card p { margin: 0; }
+      a { color: var(--accent); }
+      .en { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); }
+      .en h2 { border: 0; }
+      .en p, .en li { color: var(--muted); font-size: 15px; }
+      address { font-style: normal; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <svg viewBox="0 0 330 330" aria-hidden="true">
+          <path
+            fill="#3ec285"
+            transform="translate(75 75) scale(0.55)"
+            d="M37.728,328.12c2.266,1.256,4.77,1.88,7.272,1.88c2.763,0,5.522-0.763,7.95-2.28l240-149.999c4.386-2.741,7.05-7.548,7.05-12.72c0-5.172-2.664-9.979-7.05-12.72L52.95,2.28c-4.625-2.891-10.453-3.043-15.222-0.4C32.959,4.524,30,9.547,30,15v300C30,320.453,32.959,325.476,37.728,328.12z"
+          />
+        </svg>
+        <strong>start</strong>
+      </header>
+
+      <h1>Datenschutzerklärung</h1>
+      <p class="stand">Browser-Erweiterung „start" · Stand: 9. Dezember 2026</p>
+
+      <h2>Verantwortlich</h2>
+      <address>
+        Caspar Baratella<br />
+        Grabenstraße 19<br />
+        40789 Monheim am Rhein<br />
+        E-Mail: <a href="mailto:caspar@baratella.de">caspar@baratella.de</a>
+      </address>
+
+      <h2>Worum es geht</h2>
+      <p>
+        Die Browser-Erweiterung „start" überträgt Lesezeichen aus dem Browser an eine
+        <strong>selbst gehostete</strong> start-Instanz, deren Adresse der Nutzer selbst einträgt.
+        Die Erweiterung hat keinen eigenen Server. Es gibt kein Benutzerkonto und keine Anmeldung
+        bei einem Drittanbieter.
+      </p>
+
+      <h2>Welche Daten verarbeitet werden</h2>
+      <ul>
+        <li>
+          <strong>Lesezeichen:</strong> Titel und URL der Lesezeichen, die im Browser neu angelegt
+          werden (bei automatischer Übertragung) sowie Titel und URL aller Lesezeichen, wenn der
+          Nutzer in der Erweiterung manuell „Jetzt synchronisieren" auslöst.
+        </li>
+        <li>
+          <strong>Aktuelle Seite:</strong> Titel und URL des aktiven Tabs – ausschließlich, wenn der
+          Nutzer auf „Aktuelle Seite hinzufügen" klickt.
+        </li>
+        <li>
+          <strong>Konfiguration:</strong> die Adresse der start-Instanz und der API-Token, die der
+          Nutzer einträgt.
+        </li>
+        <li>
+          <strong>Technische Kennung:</strong> eine zufällig erzeugte Installationskennung (UUID),
+          damit der Server bereits übertragene Lesezeichen wiedererkennt.
+        </li>
+      </ul>
+      <p>
+        Nicht verarbeitet werden: Verlauf, Cookies, Formulardaten, Seiteninhalte, Kennwörter,
+        Standortdaten, Gerätekennungen oder Nutzungsstatistiken.
+      </p>
+
+      <h2>Wo die Daten gespeichert werden</h2>
+      <ul>
+        <li>
+          <strong>Im Browser:</strong> Konfiguration, Installationskennung und die Warteschlange für
+          noch nicht übertragene Lesezeichen liegen im lokalen Speicher der Erweiterung
+          (<code>chrome.storage.local</code>) auf dem Gerät des Nutzers.
+        </li>
+        <li>
+          <strong>Auf dem Server:</strong> Die übertragenen Lesezeichen speichert ausschließlich die
+          start-Instanz, die der Nutzer selbst betreibt. Auf diese Daten hat der Anbieter der
+          Erweiterung keinen Zugriff.
+        </li>
+      </ul>
+
+      <h2>Übermittlung an Dritte</h2>
+      <div class="card">
+        <p>
+          Es findet <strong>keine</strong> Übermittlung an Dritte statt. Die einzige
+          Netzwerkverbindung der Erweiterung ist die vom Nutzer konfigurierte Adresse seiner
+          start-Instanz. Es gibt keine Analyse-, Werbe- oder Tracking-Dienste, keine
+          Fernkonfiguration und keine externen Schriftarten oder Skripte.
+        </p>
+      </div>
+
+      <h2>Rechtsgrundlage</h2>
+      <p>
+        Die Verarbeitung erfolgt zur Erfüllung der vom Nutzer angeforderten Funktion (Art. 6 Abs. 1
+        lit. b DSGVO) und auf Grundlage des berechtigten Interesses an der Bereitstellung einer
+        funktionierenden, datensparsamen Erweiterung (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+
+      <h2>Speicherdauer und Löschung</h2>
+      <p>
+        Lokale Daten bleiben gespeichert, bis die Erweiterung deinstalliert wird. Einzelne
+        Lesezeichen löscht der Nutzer in seiner start-Instanz; eine Markierung sorgt dafür, dass sie
+        nicht erneut übertragen werden. Der API-Token lässt sich in start jederzeit widerrufen;
+        danach ist die Erweiterung bis zur Vergabe eines neuen Tokens wirkungslos.
+      </p>
+
+      <h2>Rechte betroffener Personen</h2>
+      <p>
+        Es bestehen die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+        Datenübertragbarkeit und Widerspruch. Eine Nachricht an
+        <a href="mailto:caspar@baratella.de">caspar@baratella.de</a> genügt. Außerdem besteht ein
+        Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde.
+      </p>
+
+      <h2>Änderungen</h2>
+      <p>
+        Diese Erklärung wird angepasst, wenn sich das Verhalten der Erweiterung ändert. Es gilt die
+        jeweils hier veröffentlichte Fassung.
+      </p>
+
+      <section class="en" lang="en">
+        <h2>Privacy policy (English summary)</h2>
+        <p>
+          The „start" browser extension sends bookmarks to a <strong>self-hosted</strong> start
+          instance whose address the user configures. It has no server of its own, no account, and
+          no third-party services.
+        </p>
+        <ul>
+          <li>
+            <strong>Data:</strong> bookmark title and URL (new bookmarks, and all bookmarks on a
+            manual sync); title and URL of the active tab, only when the user clicks “Add current
+            page”; the configured server URL and API token; a random installation ID.
+          </li>
+          <li>
+            <strong>No</strong> history, cookies, form data, page contents, passwords, location or
+            usage analytics.
+          </li>
+          <li>
+            <strong>Storage:</strong> locally in <code>chrome.storage.local</code> and in the user's
+            own start instance. Nothing reaches the extension developer.
+          </li>
+          <li>
+            <strong>Transfer:</strong> only to the user-configured server. No third parties, no
+            tracking, no ads, no remote configuration.
+          </li>
+          <li>
+            <strong>Deletion:</strong> uninstalling removes local data; the token can be revoked in
+            start at any time.
+          </li>
+        </ul>
+        <p>
+          Contact for data protection questions:
+          <a href="mailto:caspar@baratella.de">caspar@baratella.de</a>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

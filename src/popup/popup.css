@@ -139,6 +139,11 @@ body {
   display: none !important;
 }
 
+/* Auch Elemente mit eigener display-Regel (.last-sync, .feedback) müssen hidden befolgen. */
+[hidden] {
+  display: none !important;
+}
+
 .footer-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -41,6 +41,11 @@ body {
   background: var(--bg);
 }
 
+/* Elemente mit display-Regel (z. B. .field { display: flex }) ignorieren das hidden-Attribut. */
+[hidden] {
+  display: none !important;
+}
+
 .page {
   max-width: 560px;
   margin: 0 auto;
