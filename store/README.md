@@ -16,6 +16,7 @@ gebraucht wird. Die ZIPs selbst entstehen mit `npm run package` in `dist/`.
 | `assets/screenshot-1-options.png` | Einstellungsseite, 1280 × 800 px |
 | `assets/screenshot-2-popup.png` | Popup im Einsatz, 1280 × 800 px |
 | `assets/screenshot-3-sync.png` | Popup nach einem Sync, 1280 × 800 px |
+| `assets/privacy-page-live.png` | Beleg: die Datenschutzseite live auf baratella.de |
 
 ## Datenschutz-URL
 
