@@ -27,6 +27,14 @@ Liegt auf dem cPanel-Hosting in `/home/tppec2y9rnoh/webseiten/datenschutz/start-
 Datei wird statisch ausgeliefert und läuft nicht durch Kirby). Bei einer Textänderung: Datei hier
 anpassen und erneut hochladen – die URL bleibt gleich.
 
+## Produktseite
+
+**Live:** <https://www.baratella.de/products/start/> – One-Pager zum Projekt (was es ist, Funktionen,
+Installation, Erweiterung, MCP, GitHub-Link). Quellen liegen nicht im Repo: die Seite nutzt das
+Kirby-Stylesheet der Website (`/assets/css/index.css`) und deren Header; Inhalt unter
+`/home/tppec2y9rnoh/webseiten/products/start/` (`index.html`, `startpage.webp`, `settings.webp`,
+`extension.webp`).
+
 ## Screenshots: was sie zeigen
 
 Die Bilder sind Renderings der **echten** HTML/CSS-Oberfläche aus `dist/` (kein Mockup). Damit die
