@@ -12,7 +12,8 @@ gebraucht wird. Die ZIPs selbst entstehen mit `npm run package` in `dist/`.
 | `privacy-policy.md` | Datenschutzerklärung als Text (Quelle) |
 | `privacy-policy.html` | dieselbe Erklärung als hostbare Seite – **muss öffentlich erreichbar sein** |
 | `assets/logo-300.png` | Store-Logo, 300 × 300 px |
-| `assets/promo-440x280.png` | kleines Promotion-Tile (optional) |
+| `assets/promo-440x280.png` | kleine Werbekachel, 440 × 280 px |
+| `assets/large-tile-1400x560.png` | große Werbekachel, 1400 × 560 px |
 | `assets/screenshot-1-options.png` | Einstellungsseite, 1280 × 800 px |
 | `assets/screenshot-2-popup.png` | Popup im Einsatz, 1280 × 800 px |
 | `assets/screenshot-3-sync.png` | Popup nach einem Sync, 1280 × 800 px |
