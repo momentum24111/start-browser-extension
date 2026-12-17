@@ -20,7 +20,7 @@ Kein Server, kein Container, kein Deploy — das Artefakt ist ein ZIP pro Browse
 ## Bauen und prüfen
 
 ```bash
-cd /home/hermes/projects/start-browser-extension
+cd start-browser-extension
 npm ci                 # exakt nach package-lock.json
 npm run build          # erzeugt dist/chrome, dist/edge, dist/firefox
 npm test               # 39 Tests (Stand 29.11.2026)

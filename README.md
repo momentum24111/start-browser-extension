@@ -12,7 +12,7 @@ instance — no cloud, no account, no telemetry.
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
-![Popup of the extension](store/assets/screenshot-2-popup-en.png)
+![Popup: idle, syncing, result](store/assets/demo.gif)
 
 ## What this is
 

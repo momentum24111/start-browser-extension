@@ -4,10 +4,12 @@ Stand: 9. Dezember 2026
 
 ## Verantwortlich
 
-Caspar Baratella
-Grabenstraße 19
-40789 Monheim am Rhein
-E-Mail: caspar@baratella.de
+Dieses Projekt wird ohne Angabe des bürgerlichen Namens betrieben (Projektkennung `momentum24111`).
+
+Kontakt für alle Fragen zu dieser Erklärung und zu Datenschutzrechten:
+
+- E-Mail: momentum24111@users.noreply.github.com
+- oder ein Issue unter <https://github.com/momentum24111/start-browser-extension/issues>
 
 ## Worum es geht
 
@@ -59,8 +61,8 @@ Erweiterung bis zur Vergabe eines neuen Tokens wirkungslos.
 ## Rechte betroffener Personen
 
 Es bestehen die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
-Datenübertragbarkeit und Widerspruch. Eine Nachricht an caspar@baratella.de genügt. Außerdem besteht
-ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde.
+Datenübertragbarkeit und Widerspruch. Eine Nachricht an momentum24111@users.noreply.github.com oder ein
+Issue im Repository genügt. Außerdem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde.
 
 ## Änderungen
 
