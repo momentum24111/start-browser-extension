@@ -2,7 +2,7 @@
 
 Browser-Add-on zum `start`-Dashboard: liest Lesezeichen aus dem Browser und importiert sie über die
 API von `start`. Ein Add-on-Code für Chrome, Edge und Firefox, gebaut aus einer Quelle.
-Privates Repo `momentum24111/start-browser-extension` (Branch `master`).
+Repo `momentum24111/start-browser-extension` (Branch `master`, öffentlich).
 
 ## Aufbau
 
@@ -50,6 +50,5 @@ zusammenpassen; `start` ist die führende Instanz (Kategorien, Reihenfolge, Favo
 
 ## Herkunft
 
-Der Code lag bis 29.11.2026 nur auf dem NAS (`/mnt/proxmox/start-browser-extension`) ohne
-Versionskontrolle. An diesem Tag als initialer Commit ins Repo übernommen (42 Dateien, ohne
-`node_modules`, `dist` und `Thumbs.db`).
+Der Code lag bis 29.11.2026 ohne Versionskontrolle auf einem Netzwerklaufwerk und wurde an diesem
+Tag als initialer Commit übernommen (42 Dateien, ohne `node_modules`, `dist` und `Thumbs.db`).

@@ -1,267 +1,164 @@
-# start Browser Extension
+# start — Browser Extension
 
-Browser extension that collects bookmarks and sends them to a self-hosted [start](https://github.com/) instance.
+Companion extension for **[start](https://github.com/momentum24111/start)**, a minimal self-hosted
+dashboard. It collects the bookmarks you create in the browser and sends them to your own `start`
+instance — no cloud, no account, no telemetry.
 
-## Purpose
+<p>
+  <img alt="Manifest V3" src="https://img.shields.io/badge/manifest-v3-1f6f5b">
+  <img alt="Browsers" src="https://img.shields.io/badge/browsers-edge%20%7C%20chrome%20%7C%20firefox-444">
+  <img alt="TypeScript" src="https://img.shields.io/badge/typescript-esbuild-3178c6">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-39%20passing-1f6f5b">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+</p>
 
-`start` is the leading system for organizing bookmarks (categories, descriptions, favorites, editing).
+![Popup of the extension](store/assets/screenshot-2-popup-en.png)
 
-This extension is only a **collection tool**:
+## What this is
 
-Browser → Extension → HTTPS API → your start instance
+`start` keeps your bookmarks in a dashboard you host yourself. This repository is the **browser
+side**: a small Manifest V3 extension that watches for new bookmarks, sends title and URL to your
+`start` server with a bearer token, and adds the page you are currently on with one click.
 
-There is no GitHub intermediate step, no XBEL file, and no third-party sync service.
+It is a collection tool, nothing else. Categories, descriptions, order and favourites live in
+`start`. There is no two-way sync, and later edits to an already imported bookmark in the browser
+are ignored.
 
-## Architecture
+| | |
+|---|---|
+| One codebase | TypeScript, bundled with esbuild |
+| Three targets | `dist/chrome`, `dist/edge`, `dist/firefox` |
+| No runtime dependencies | no framework, no remote assets, no analytics |
+| Server side | lives in [momentum24111/start](https://github.com/momentum24111/start) |
 
-- One shared TypeScript codebase for Firefox, Chrome, and Edge
-- Browser-specific differences only in manifests (and a tiny browser abstraction)
-- No React/Vue/Angular, no telemetry, no analytics, no remote assets at runtime
-- Generated builds land in `dist/chrome`, `dist/edge`, and `dist/firefox`
+## Features
 
-## Supported browsers
+- New bookmarks are picked up automatically and queued locally while the server is unreachable
+- “Add current page” sends exactly the tab you clicked from
+- Optional delete-after-import: only after the server confirmed the import, with a 0–30 s delay
+- Manual full sync with per-run counters (checked / already present / imported / failed)
+- Duplicate detection on two levels: the browser bookmark itself and the normalised URL
+- Interface in German and English, follows the browser language
 
-- Mozilla Firefox (Manifest V3)
-- Google Chrome (Manifest V3)
-- Microsoft Edge (Manifest V3)
+## How it works
 
-Chrome and Edge share the Chromium manifest. Firefox uses a compatible Firefox manifest.
-
-## Development
-
-### Requirements
-
-- Node.js 18+
-
-### Install
-
-```bash
-npm install
+```
+Browser bookmark  →  extension queue  →  POST /api/browser-extension/bookmarks
+                                              ↓
+                                        start (FastAPI)
+                                              ↓
+                                    app/data/config.json
 ```
 
-### Build
+Endpoints, payloads and deduplication rules are documented on the server side:
+[`docs/browser-extension-api.md`](https://github.com/momentum24111/start/blob/main/docs/browser-extension-api.md).
+
+## Install
+
+### From a store
+
+Microsoft Edge Add-ons — *submission in review*. Chrome Web Store and AMO are not published yet.
+
+### From source (development)
 
 ```bash
-npm run build
+npm ci
+npm run build      # dist/chrome, dist/edge, dist/firefox
 ```
 
-Browser-specific:
+Then load the matching folder as an unpacked extension:
 
-```bash
-npm run build:chrome
-npm run build:edge
-npm run build:firefox
-```
+| Browser | Where |
+|---|---|
+| Edge | `edge://extensions` → developer mode → *Load unpacked* → `dist/edge` |
+| Chrome | `chrome://extensions` → developer mode → *Load unpacked* → `dist/chrome` |
+| Firefox | `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on* → `dist/firefox/manifest.json` |
 
-Watch rebuilds:
-
-```bash
-npm run dev
-```
-
-Checks:
-
-```bash
-npm run typecheck
-npm test
-```
-
-> **Windows note:** If the repository lives on a UNC network path (`\\server\share\...`), map a drive letter first (e.g. `net use Z: \\server\share`) and run npm from that drive. Native `cmd` postinstall scripts cannot use UNC working directories.
-
-### Load unpacked locally
-
-1. Run `npm run build`
-2. Load the matching folder:
-   - **Chrome**: `chrome://extensions` → Developer mode → Load unpacked → `dist/chrome`
-   - **Edge**: `edge://extensions` → Developer mode → Load unpacked → `dist/edge`
-   - **Firefox**: `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → select `dist/firefox/manifest.json`
+Unpacked Chromium extensions only run while developer mode stays enabled, and the extension ID is
+derived from the folder path — moving the folder means re-entering the token.
 
 ## Configuration
 
-Open the extension options page and set:
+Open the extension options and fill in two fields:
 
-| Setting | Default | Description |
-|---|---|---|
-| start server URL | _(empty)_ | e.g. `https://start.example.com` |
-| API token | _(empty)_ | Bearer token from your start instance |
-| Automatic sync | `true` | Import newly created browser bookmarks automatically |
-| Delete after import | `false` | Delete browser bookmark only after confirmed success |
+| Setting | Meaning |
+|---|---|
+| start server URL | e.g. `https://start.example.com` |
+| API token | created in `start` under *Settings → Browser Extension*, shown once |
 
-On first run the extension creates a durable `installationId` (UUID) in local extension storage.
+The server stores only a SHA-256 hash of the token; the browser keeps it in `chrome.storage.local`.
+Optional: automatic import (default on), delete-after-import (default off), delay before deletion.
 
-Identity of a browser import is always:
-
-`installationId + browserBookmarkId`
-
-Title/URL are never used for deduplication.
+The identity of a browser import is always `installationId + browserBookmarkId`. Title and URL are
+never used for deduplication.
 
 ## Privacy
 
-The extension sends bookmarks **only** to the start instance URL configured by the user.
+Bookmarks are sent to exactly one destination: the server URL **you** configured. There is no
+telemetry, no analytics, no third-party endpoint, no remote configuration and no content script. The
+extension reads no history, no form data and no page content.
 
-The extension developer receives no bookmarks, URLs, tokens, or usage data.
+Full policy: <https://www.baratella.de/datenschutz/start-extension.html>
 
-No telemetry, analytics, or third-party endpoints are included.
+![Settings page](store/assets/screenshot-1-options-en.png)
 
-## Store builds
+## Development
 
-| Folder | Store / target |
-|---|---|
-| `dist/chrome` | Chrome Web Store |
-| `dist/edge` | Microsoft Edge Add-ons |
-| `dist/firefox` | Firefox Add-ons (AMO) |
+```bash
+npm ci
+npm run build       # all three targets
+npm run package     # builds and writes dist/start-<target>-<version>.zip
+npm test            # node:test, 39 tests
+npm run typecheck   # tsc --noEmit
+npm run dev         # rebuild on change
+```
 
-## Icons
+The ZIPs are deterministic (fixed timestamps), contain `manifest.json` at the root and are ready for
+a store upload. `dist/` is generated and not tracked.
 
-Master logo file:
+### Project layout
 
-- `assets/icons/favicon.svg`
-
-PNG toolbar/store icons are generated from that SVG during `npm run build` (or `npm run icons`):
-
-- `icon-16.png`
-- `icon-32.png`
-- `icon-48.png`
-- `icon-64.png`
-- `icon-128.png`
-
-Do not maintain separate logo masters. Replace only `favicon.svg` when the brand mark changes.
+```text
+src/background/   service worker: bookmark events, alarms, queue
+src/popup/        toolbar popup
+src/options/      settings page
+src/shared/       api client, storage, queue, url normalisation, i18n
+manifests/        chromium.json, firefox.json
+_locales/         de + en
+scripts/          build, packaging, icon generation
+tests/            unit tests for the core logic
+store/            store texts, privacy policy, logo and screenshots
+```
 
 ## API contract
 
-Implemented by the separate **start** backend repository. This extension does not ship backend code.
+Implemented by the **start** backend; this repository ships no server code. Every request uses
+`Authorization: Bearer <token>` and `Content-Type: application/json`.
 
-All requests use:
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/browser-extension/status` | health check behind “Test connection” |
+| `POST /api/browser-extension/bookmarks` | import a single new bookmark |
+| `POST /api/browser-extension/bookmarks/sync` | batch sync (max 5000), returns per-item results |
+| `POST /api/browser-extension/bookmarks/direct` | add the current tab |
 
-```http
-Authorization: Bearer <API_TOKEN>
-Content-Type: application/json
-```
+Responses are `imported`, `already_imported` (single and batch) or `already_exists` (direct). A
+batch sync only deletes browser bookmarks when the response carries per-item `results`.
 
-### `GET /api/browser-extension/status`
+## Releasing
 
-```json
-{
-  "success": true,
-  "application": "start",
-  "apiVersion": 1
-}
-```
+1. Bump the version in `manifests/chromium.json` and `manifests/firefox.json`.
+2. `npm run package` → `dist/start-edge-<version>.zip`.
+3. Upload in the Microsoft Partner Center; the listing texts are in `store/listing-en.md` and
+   `store/listing-de.md`, the assets in `store/assets/`.
+4. Certification takes up to seven business days.
 
-### `POST /api/browser-extension/bookmarks`
+## Related
 
-Request:
+- **[start](https://github.com/momentum24111/start)** — the dashboard this extension talks to
+- **[Project page](https://www.baratella.de/products/start/)** — what `start` is, with screenshots
+- **[Privacy policy](https://www.baratella.de/datenschutz/start-extension.html)** — what the extension does with data
 
-```json
-{
-  "installationId": "<INSTALLATION_ID>",
-  "browser": "firefox",
-  "browserBookmarkId": "203",
-  "title": "Example",
-  "url": "https://example.com"
-}
-```
+## License
 
-Response (new):
-
-```json
-{ "status": "imported", "bookmarkId": "<START_BOOKMARK_ID>" }
-```
-
-Response (already known):
-
-```json
-{ "status": "already_imported", "bookmarkId": "<START_BOOKMARK_ID>" }
-```
-
-### `POST /api/browser-extension/bookmarks/sync`
-
-Request:
-
-```json
-{
-  "installationId": "<INSTALLATION_ID>",
-  "browser": "firefox",
-  "bookmarks": [
-    {
-      "browserBookmarkId": "203",
-      "title": "Example",
-      "url": "https://example.com"
-    }
-  ]
-}
-```
-
-Response (including per-item results required for safe delete-after-import):
-
-```json
-{
-  "scanned": 2,
-  "alreadyImported": 1,
-  "imported": 1,
-  "failed": 0,
-  "durationMs": 48,
-  "results": [
-    { "browserBookmarkId": "203", "status": "already_imported" },
-    { "browserBookmarkId": "204", "status": "imported" }
-  ]
-}
-```
-
-Without `results`, the extension will **not** delete any browser bookmarks after a batch sync.
-
-### `POST /api/browser-extension/bookmarks/direct`
-
-Request:
-
-```json
-{
-  "installationId": "<INSTALLATION_ID>",
-  "title": "Example",
-  "url": "https://example.com"
-}
-```
-
-Response:
-
-```json
-{ "status": "imported", "bookmarkId": "<START_BOOKMARK_ID>" }
-```
-
-or
-
-```json
-{ "status": "already_exists", "bookmarkId": "<START_BOOKMARK_ID>" }
-```
-
-## Project structure
-
-```text
-src/
-  background/     service worker / background script
-  popup/          toolbar popup
-  options/        settings page
-  shared/         api, storage, sync, queue, browser abstraction
-assets/icons/     local icons only
-_locales/         en + de
-manifests/        chromium.json, firefox.json
-scripts/          build + icon generation
-dist/             generated browser builds
-tests/            unit tests for core logic
-```
-
-## Scope (v1)
-
-Included:
-
-- Automatic import of new browser bookmarks
-- Manual full sync
-- Add current tab directly
-- Local retry queue
-- Optional delete-after-import (only after confirmed success)
-
-Not included:
-
-- Categories/tags/editing in the extension
-- Two-way sync
-- Mirroring deletions or edits from start back to the browser
+MIT — see [LICENSE](LICENSE).
